@@ -1,0 +1,28 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Python and notebooks
+.venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local files
+.DS_Store
+*.log
+
+# Local design reference and generated evaluation files
+/intro.webp
+/notebooks/Занятие_10_повтор.ipynb
+search.csv
+context.csv
+answers.csv
+/data/context.json

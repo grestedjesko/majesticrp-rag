@@ -1,0 +1,17 @@
+services:
+  chat:
+    build: .
+    ports:
+      - "127.0.0.1:${RAG_PORT:-8000}:8000"
+    environment:
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
+      LLM_MODEL: "${LLM_MODEL:-google/gemini-3.8-flash}"
+    volumes:
+      - "${HOME}/.cache/huggingface/hub:/cache/hub"
+      - "./backend/context.json:/app/backend/context.json:ro"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/info', timeout=5)"]
+      interval: 10s
+      timeout: 7s
+      start_period: 5m
+      retries: 5
